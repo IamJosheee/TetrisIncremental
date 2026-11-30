@@ -563,19 +563,11 @@ func layout_portrait(vp: Vector2) -> Vector2:
 
 	# Botones táctiles debajo del tablero
 	var cy := board_pos.y + bh + PORT_GAP
-	var row_h := (ctrl_h - 8.0) / 2.0
-	var bwid := (vp.x - 2.0 * m - 3.0 * 8.0) / 4.0
-	var xs := [m, m + (bwid + 8.0), m + 2.0 * (bwid + 8.0), m + 3.0 * (bwid + 8.0)]
-	for i in 4:
-		place(touch_buttons[i], Vector2(xs[i], cy), Vector2(bwid, row_h))
-	var cy2 := cy + row_h + 8.0
 	var hold_w := (vp.x - 2.0 * m - 8.0) * 0.38
-	place(hold_button, Vector2(m, cy2), Vector2(hold_w, row_h))
-	place(drop_button, Vector2(m + hold_w + 8.0, cy2), Vector2(vp.x - 2.0 * m - 8.0 - hold_w, row_h))
-	hold_button.add_theme_font_size_override("font_size", 18)
-	drop_button.add_theme_font_size_override("font_size", 22)
+	place(hold_button, Vector2(m, cy), Vector2(hold_w, ctrl_h))
+	place(drop_button, Vector2(m + hold_w + 8.0, cy), Vector2(vp.x - 2.0 * m - 8.0 - hold_w, ctrl_h))
 	return offset
-
+	
 func notice_base_pos() -> Vector2:
 	var bw := float(board.width * cell)
 	var bh := float(board.height * cell)
@@ -622,8 +614,7 @@ func update_ui() -> void:
 	score_label.visible = main_visible
 	shop_button.visible = portrait and main_visible
 	for b in touch_buttons:
-		b.visible = portrait and main_visible
-		b.disabled = bot_enabled or paused_game
+		b.visible = false
 	shop_button.text = "MEJORAS\n(nuevas)" if can_buy else "MEJORAS"
 
 	# Bot
